@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pesanan;
+use App\Services\PembatalanOtomatisService;
 use App\Support\StatusPesanan;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -11,15 +12,17 @@ use Illuminate\View\View;
 
 class PesananController extends Controller
 {
+    public function __construct(private PembatalanOtomatisService $pembatalan)
+    {
+    }
+
     /**
      * Halaman setelah pesanan dibuat: ringkasan, total, cara bayar, dan unggah bukti.
      * Kode pesanan berfungsi seperti kunci, jadi nomor HP tidak ditampilkan di sini.
      */
     public function bayar(string $kode): View
     {
-        $pesanan = Pesanan::with('detail.produk')
-            ->where('kode_pesanan', $this->rapikanKode($kode))
-            ->firstOrFail();
+        $pesanan = $this->cariPesanan($kode);
 
         $qrisPath = config('toko.qris_path');
         $qrisUrl = ($qrisPath && Storage::disk('public')->exists($qrisPath))
@@ -68,9 +71,7 @@ class PesananController extends Controller
      */
     public function status(string $kode): View
     {
-        $pesanan = Pesanan::with('detail.produk')
-            ->where('kode_pesanan', $this->rapikanKode($kode))
-            ->firstOrFail();
+        $pesanan = $this->cariPesanan($kode);
 
         return view('pesanan.status', [
             'pesanan' => $pesanan,
@@ -79,6 +80,23 @@ class PesananController extends Controller
             'bisaBayar' => StatusPesanan::bisaBayar($pesanan),
             'alamatAmbil' => config('toko.alamat_ambil'),
         ]);
+    }
+
+    /**
+     * Ambil pesanan; kalau sudah melewati batas bayar, batalkan dulu supaya yang tampil
+     * selalu keadaan terbaru (pengaman kalau cron terlambat atau tidak ada).
+     */
+    private function cariPesanan(string $kode): Pesanan
+    {
+        $pesanan = Pesanan::with('detail.produk')
+            ->where('kode_pesanan', $this->rapikanKode($kode))
+            ->firstOrFail();
+
+        if ($this->pembatalan->batalkanJikaKedaluwarsa($pesanan)) {
+            $pesanan->refresh();
+        }
+
+        return $pesanan;
     }
 
     /** Huruf besar dan tanpa spasi, supaya "ok-7k2m 9qxa" tetap dikenali. */
