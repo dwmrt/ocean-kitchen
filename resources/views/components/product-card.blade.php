@@ -1,11 +1,14 @@
 @props([
     'nama',
     'harga',
+    'id' => null,
     'deskripsi' => null,
     'gambar' => null,
     'kategori' => null,
     'satuan' => null,
     'url' => null,
+    'minOrder' => null,
+    'poDibuka' => true,
 ])
 
 <div class="border border-brand bg-card text-center flex flex-col">
@@ -26,5 +29,17 @@
             <span class="text-muted text-xs font-normal">/ {{ $satuan }}</span>
         @endif
     </b>
-    <a href="#" class="btn w-full py-3.5">Pesan</a>
+    @if ($poDibuka && $id)
+        <button type="button" class="btn w-full py-3.5"
+            data-id="{{ $id }}"
+            data-nama="{{ $nama }}"
+            data-harga="{{ $harga }}"
+            data-gambar="{{ $gambar ? asset($gambar) : '' }}"
+            data-satuan="{{ $satuan }}"
+            data-min="{{ $minOrder ?? 1 }}"
+            onclick="tambahKeKeranjang(this)">Pesan</button>
+    @else
+        <button type="button" disabled title="PO sedang ditutup"
+            class="btn w-full py-3.5 opacity-50 cursor-not-allowed">PO ditutup</button>
+    @endif
 </div>

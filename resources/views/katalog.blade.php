@@ -11,6 +11,7 @@
     <div class="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-6 mt-6">
         @forelse ($produk as $p)
             <x-product-card
+                :id="$p['id']"
                 :nama="$p['nama']"
                 :deskripsi="$p['deskripsi']"
                 :harga="$p['harga']"

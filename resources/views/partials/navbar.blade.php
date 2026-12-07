@@ -9,5 +9,6 @@
         <a href="/#cara-pesan" class="py-1 opacity-80 hover:opacity-100">Cara Pesan</a>
         <a href="#ongkir" class="py-1 opacity-80 hover:opacity-100">Info Ongkir</a>
         <a href="#" class="py-1 opacity-80 hover:opacity-100">Cek Pesanan</a>
+        <a href="{{ route('pesan') }}">Pesanan</a>
     </nav>
 </header>
