@@ -3,6 +3,7 @@
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PeriodePoController;
+use App\Http\Controllers\PesananController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\TarifOngkirController;
 use Illuminate\Support\Facades\Route;
@@ -18,5 +19,21 @@ Route::get('/api/tarif-ongkir', [TarifOngkirController::class, 'getTarifOngkir']
 Route::post('/api/hitung-total', [OrderController::class, 'hitungTotal'])
     ->middleware('throttle:60,1')
     ->name('order.hitung-total');
+Route::post('/pesan', [OrderController::class, 'createOrder'])
+    ->middleware('throttle:10,1')
+    ->name('pesan.simpan');
+Route::get('/pesanan/{kode}/bayar', [PesananController::class, 'bayar'])
+    ->middleware('throttle:60,1')
+    ->name('pesanan.bayar');
+Route::post('/pesanan/{kode}/bukti', [OrderController::class, 'uploadBukti'])
+    ->middleware('throttle:10,1')
+    ->name('pesanan.bukti');
+Route::get('/cek-status', [PesananController::class, 'cekStatus'])->name('pesanan.cek');
+Route::post('/cek-status', [PesananController::class, 'cari'])
+    ->middleware('throttle:10,1')
+    ->name('pesanan.cari');
+Route::get('/pesanan/{kode}', [PesananController::class, 'status'])
+    ->middleware('throttle:30,1')
+    ->name('pesanan.status');
 
 require __DIR__.'/admin.php';

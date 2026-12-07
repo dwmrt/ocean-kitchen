@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\AdminOrderController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -23,7 +24,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth:admin')->group(function () {
         Route::get('/', fn () => view('admin.dashboard'))->name('dashboard');
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+        Route::get('pesanan', [AdminOrderController::class, 'getPesananMasuk'])->name('pesanan.index');
 
-        // TODO: rute produk, periode PO, pesanan, bahan baku, laporan.
     });
 });
