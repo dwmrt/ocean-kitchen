@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CreateOrderRequest;
 use App\Http\Requests\HitungTotalRequest;
 use App\Http\Requests\UploadBuktiRequest;
+use App\Models\PeriodePo;
 use App\Models\Pesanan;
+use App\Models\TarifOngkir;
 use App\Services\CreateOrderService;
 use App\Services\HitungTotalService;
 use App\Services\UploadBuktiService;
@@ -16,14 +18,24 @@ use Illuminate\View\View;
 class OrderController extends Controller
 {
     /**
-     * Halaman Pesan: ringkasan item keranjang.
-     * Keranjang disimpan di browser (localStorage), jadi controller ini
-     * hanya menyiapkan data periode PO untuk banner dan status tombol.
+     * Halaman Pesan: ringkasan item keranjang + form data pelanggan.
+     * Keranjang disimpan di browser (localStorage). Controller ini menyiapkan:
+     * - banner/status PO,
+     * - tanggal terima periode yang sedang dibuka (jadwal terima harus pada tanggal ini),
+     * - tarif antar (sementara: yang termurah; pelanggan tidak memilih jarak),
+     * - tautan WhatsApp penjual untuk pengiriman di luar 10 km.
      */
     public function pesan(ProdukController $produk): View
     {
+        $periode = PeriodePo::dibuka()->orderBy('tanggal_buka')->first();
+        $tarifAntar = TarifOngkir::orderBy('biaya')->first();
+
         return view('pesanan.pesan', [
             'po' => $produk->dataPo(),
+            'tanggalTerima' => $periode?->tanggal_terima?->toDateString(),
+            'tanggalTerimaLabel' => $periode?->tanggal_terima?->translatedFormat('l, j F Y'),
+            'idTarifAntar' => $tarifAntar?->id_tarif,
+            'waPenjual' => 'https://wa.me/628585094077',
         ]);
     }
 

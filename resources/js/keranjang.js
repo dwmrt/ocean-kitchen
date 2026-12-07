@@ -1,4 +1,5 @@
 const KEY = 'ok_cart';
+const KEY_METODE = 'ok_metode';
 
 export const getCart = () => {
   try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
@@ -22,7 +23,19 @@ export function ubahJumlah(id, delta) {
 }
 
 export const getMetode = () => {
-  try { return localStorage.getItem('ok_metode') || 'ambil'; } catch { return 'ambil'; }
+  try { return localStorage.getItem(KEY_METODE) || 'ambil'; } catch { return 'ambil'; }
+};
+
+export const setMetode = m => {
+  try { localStorage.setItem(KEY_METODE, m); } catch {}
+};
+
+// Dipanggil setelah pesanan berhasil dibuat di server.
+export const kosongkan = () => {
+  try {
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(KEY_METODE);
+  } catch {}
 };
 
 export async function hitung(items, metode = 'ambil', idTarif = null) {
