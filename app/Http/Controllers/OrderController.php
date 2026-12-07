@@ -11,12 +11,26 @@ use App\Services\HitungTotalService;
 use App\Services\UploadBuktiService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 
 class OrderController extends Controller
 {
     /**
+     * Halaman Pesan: ringkasan item keranjang.
+     * Keranjang disimpan di browser (localStorage), jadi controller ini
+     * hanya menyiapkan data periode PO untuk banner dan status tombol.
+     */
+    public function pesan(ProdukController $produk): View
+    {
+        return view('pesanan.pesan', [
+            'po' => $produk->dataPo(),
+        ]);
+    }
+
+    /**
      * HitungTotal(): pratinjau total (produk + ongkir) untuk halaman Pesan.
-     * Hanya menghitung, tidak menyimpan apa pun.
+     * Hanya menghitung, tidak menyimpan apa pun. Kesalahan dikembalikan sebagai
+     * 422 dengan { message, errors } (diurus Laravel otomatis).
      */
     public function hitungTotal(HitungTotalRequest $request, HitungTotalService $service): JsonResponse
     {

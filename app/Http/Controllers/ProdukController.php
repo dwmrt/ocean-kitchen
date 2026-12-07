@@ -70,6 +70,7 @@ class ProdukController extends Controller
         return [
             // kunci yang sudah dipakai view Elda (sama seperti DataDummy)
             'nama' => $p->nama_produk,
+            'id' => $p->id_produk,
             'deskripsi' => $p->deskripsi,
             'harga' => (int) $p->harga_jual,
             'kategori' => $p->kategori,
@@ -87,7 +88,7 @@ class ProdukController extends Controller
     }
 
     /** Data banner PO. Selalu mengembalikan array supaya view tidak error. */
-    private function dataPo(): array
+    public function dataPo(): array
     {
         $po = PeriodePo::terpilih();
 
