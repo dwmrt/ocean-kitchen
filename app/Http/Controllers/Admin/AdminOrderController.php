@@ -67,6 +67,17 @@ class AdminOrderController extends Controller
         ]);
     }
 
+    /**
+     * GetDetailPesanan(): data pelanggan, item, ongkir, total, dan status pembayaran.
+     * Pesanan dicari lewat kode_pesanan; kode yang tidak ada menghasilkan 404.
+     */
+    public function getDetailPesanan(Pesanan $pesanan): View
+    {
+        $pesanan->load(['periode', 'admin', 'detail.produk']);
+
+        return view('admin.pesanan.show', ['pesanan' => $pesanan]);
+    }
+
     /** Nilai query string sebagai teks; selain teks (misal q[]=x) dianggap kosong. */
     private function teks(Request $request, string $kunci): string
     {
