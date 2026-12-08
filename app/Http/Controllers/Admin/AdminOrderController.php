@@ -7,6 +7,9 @@ use App\Models\PeriodePo;
 use App\Models\Pesanan;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use App\Services\UploadBuktiService;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminOrderController extends Controller
 {
@@ -27,12 +30,6 @@ class AdminOrderController extends Controller
 
     private const PER_HALAMAN = 15;
 
-    /**
-     * GetPesananMasuk(): daftar pesanan untuk admin.
-     * Filter: periode PO (po), status bayar (bayar), status pesanan (status),
-     * dan pencarian nama pelanggan atau kode pesanan (q).
-     * Nilai filter yang tidak dikenal diabaikan, bukan menyebabkan error.
-     */
     public function getPesananMasuk(Request $request): View
     {
         $filter = [
@@ -47,7 +44,7 @@ class AdminOrderController extends Controller
             ->when(isset(self::OPSI_BAYAR[$filter['bayar']]), fn ($kueri) => $kueri->where('status_bayar', $filter['bayar']))
             ->when(isset(self::OPSI_PESANAN[$filter['status']]), fn ($kueri) => $kueri->where('status_pesanan', $filter['status']))
             ->when($filter['q'] !== '', function ($kueri) use ($filter) {
-                // Karakter khusus LIKE (% dan _) dianggap huruf biasa.
+         
                 $like = '%'.addcslashes($filter['q'], '\\%_').'%';
 
                 $kueri->where(fn ($w) => $w
@@ -67,10 +64,6 @@ class AdminOrderController extends Controller
         ]);
     }
 
-    /**
-     * GetDetailPesanan(): data pelanggan, item, ongkir, total, dan status pembayaran.
-     * Pesanan dicari lewat kode_pesanan; kode yang tidak ada menghasilkan 404.
-     */
     public function getDetailPesanan(Pesanan $pesanan): View
     {
         $pesanan->load(['periode', 'admin', 'detail.produk']);
@@ -78,7 +71,19 @@ class AdminOrderController extends Controller
         return view('admin.pesanan.show', ['pesanan' => $pesanan]);
     }
 
-    /** Nilai query string sebagai teks; selain teks (misal q[]=x) dianggap kosong. */
+    public function getBuktiBayar(Pesanan $pesanan): StreamedResponse
+    {
+        $path = $pesanan->bukti_bayar;
+        $disk = Storage::disk(UploadBuktiService::DISK);
+
+        abort_unless($path && $disk->exists($path), 404);
+
+        return $disk->response($path, null, [
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, no-store',
+        ]);
+    }
+
     private function teks(Request $request, string $kunci): string
     {
         $nilai = $request->query($kunci);
