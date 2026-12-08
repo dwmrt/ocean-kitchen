@@ -48,7 +48,7 @@
             <tbody>
                 @forelse ($pesanan as $p)
                     <tr>
-                        <td>{{ $p->kode_pesanan }}</td>
+                        <td><a href="{{ route('admin.pesanan.show', $p->kode_pesanan) }}">{{ $p->kode_pesanan }}</a></td>
                         <td>{{ $p->nama_pelanggan }}</td>
                         <td>{{ $p->periode?->nama_periode }}</td>
                         <td>Rp {{ number_format((float) $p->total_bayar, 0, ',', '.') }}</td>
