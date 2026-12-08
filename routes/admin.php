@@ -26,6 +26,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('pesanan', [AdminOrderController::class, 'getPesananMasuk'])->name('pesanan.index');
         Route::get('pesanan/{pesanan:kode_pesanan}', [AdminOrderController::class, 'getDetailPesanan'])->name('pesanan.show');
+        Route::get('pesanan/{pesanan:kode_pesanan}/bukti', [AdminOrderController::class, 'getBuktiBayar'])->name('pesanan.bukti');
 
     });
 });

@@ -68,7 +68,14 @@
         @endif
         <tr>
             <th>Bukti bayar</th>
-            <td>{{ $pesanan->bukti_bayar ? 'Sudah diunggah (tampilan bukti menyusul di PR berikutnya)' : 'Belum ada' }}</td>
+            <td>
+                @if ($pesanan->bukti_bayar)
+                    <a href="{{ route('admin.pesanan.bukti', $pesanan->kode_pesanan) }}" target="_blank" rel="noopener">Buka bukti</a><br>
+                    <img src="{{ route('admin.pesanan.bukti', $pesanan->kode_pesanan) }}" alt="Bukti pembayaran" style="max-width: 320px;">
+                @else
+                    Belum ada
+                @endif
+            </td>
         </tr>
     </table>
 
