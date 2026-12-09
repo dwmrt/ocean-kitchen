@@ -90,4 +90,5 @@
             <tr><th>Ditangani oleh</th><td>{{ $pesanan->admin->nama }}</td></tr>
         @endif
     </table>
+    @include('admin.pesanan._ubah-status')
 @endsection
