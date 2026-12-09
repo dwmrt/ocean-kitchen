@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AdminOrderController;
 use App\Http\Controllers\Admin\VerifikasiPembayaranController;
 use App\Http\Controllers\Admin\UbahStatusController;
 use App\Http\Controllers\Admin\AdminPeriodePoController;
+use App\Http\Controllers\Admin\AdminProdukController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -34,6 +35,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::put('{periode}', 'update')->name('update');
             Route::post('{periode}/tutup', 'tutup')->name('tutup');
             Route::delete('{periode}', 'destroy')->name('destroy');
+        });
+        Route::controller(AdminProdukController::class)->prefix('produk')->name('produk.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('buat', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('{produk}/ubah', 'edit')->name('edit');
+            Route::put('{produk}', 'update')->name('update');
         });
     });
 });
