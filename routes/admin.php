@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\AdminOrderController;
 use App\Http\Controllers\Admin\VerifikasiPembayaranController;
 use App\Http\Controllers\Admin\UbahStatusController;
+use App\Http\Controllers\Admin\AdminPeriodePoController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -25,5 +26,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('pesanan/{pesanan:kode_pesanan}/verifikasi/setuju', [VerifikasiPembayaranController::class, 'setuju'])->name('pesanan.setuju');
         Route::post('pesanan/{pesanan:kode_pesanan}/verifikasi/tolak', [VerifikasiPembayaranController::class, 'tolak'])->name('pesanan.tolak');
         Route::post('pesanan/{pesanan:kode_pesanan}/status', [UbahStatusController::class, 'ubah'])->name('pesanan.status');
+        Route::controller(AdminPeriodePoController::class)->prefix('periode-po')->name('periode.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('buat', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('{periode}/ubah', 'edit')->name('edit');
+            Route::put('{periode}', 'update')->name('update');
+            Route::post('{periode}/tutup', 'tutup')->name('tutup');
+            Route::delete('{periode}', 'destroy')->name('destroy');
+        });
     });
 });

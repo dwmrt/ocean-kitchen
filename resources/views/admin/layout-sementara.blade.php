@@ -19,6 +19,7 @@
     <nav>
         <a href="{{ route('admin.dashboard') }}">Dashboard</a>
         <a href="{{ route('admin.pesanan.index') }}">Kelola Pesanan</a>
+        <a href="{{ route('admin.periode.index') }}">Periode PO</a>
         <form method="POST" action="{{ route('admin.logout') }}">
             @csrf
             <button type="submit">Keluar</button>
