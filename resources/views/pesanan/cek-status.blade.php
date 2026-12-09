@@ -1,33 +1,24 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex">
-    <title>Cek status pesanan | {{ config('app.name') }}</title>
-    {{-- Tampilan sementara dari Backend. Frontend (Elda) boleh mengganti seluruhnya.
-         Form: POST route('pesanan.cari'), field "kode", @csrf. Error ada di $errors->first('kode'). --}}
-    <style>
-        body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 480px; padding: 0 1rem; }
-        input { width: 100%; box-sizing: border-box; padding: .6rem; border: 1px solid #ccc; border-radius: 8px; text-transform: uppercase; }
-        button { margin-top: 1rem; padding: .7rem 1.2rem; border: 0; border-radius: 8px; background: #1c1917; color: #fff; cursor: pointer; }
-        .error { background: #fee2e2; color: #991b1b; padding: .6rem; border-radius: 8px; }
-    </style>
-</head>
-<body>
-    <h1>Cek status pesanan</h1>
-    <p>Masukkan kode pesanan yang Anda terima setelah memesan (contoh: OK-7K2M9QXA).</p>
+@extends('layouts.app')
+@section('title', 'Cek Status Pesanan - Ocean Kitchen')
 
-    @if ($errors->has('kode'))
-        <p class="error">{{ $errors->first('kode') }}</p>
-    @endif
+@section('content')
+    <h1 class="text-[30px] font-bold mb-2">Cek Status Pesanan</h1>
+    <p class="text-muted mb-5">Masukkan kode pesanan yang kamu terima setelah memesan.</p>
 
-    <form method="POST" action="{{ route('pesanan.cari') }}">
+    <form method="POST" action="{{ route('pesanan.cari') }}" class="border border-brand bg-card p-6 max-w-[520px]">
         @csrf
-        <label for="kode">Kode pesanan</label>
-        <input id="kode" name="kode" type="text" value="{{ old('kode') }}" placeholder="OK-XXXXXXXX"
-               required autofocus autocomplete="off">
-        <button type="submit">Cek status</button>
+        <label for="kode" class="block font-semibold">Kode pesanan</label>
+        <input id="kode" name="kode" type="text" value="{{ old('kode') }}" placeholder="Contoh: OK-7K2M9QXA"
+            maxlength="20" autocomplete="off" autocapitalize="characters" required
+            class="w-full border border-sand bg-white px-3 py-2.5 mt-1 uppercase">
+
+        @error('kode')
+            <p class="text-[#c33] text-sm mt-2">{{ $message }}</p>
+        @enderror
+
+        <button type="submit" class="btn w-full py-3.5 mt-4">Cek status</button>
+        <p class="text-muted text-xs mt-3">
+            Kode ada di halaman setelah pesanan dikirim. Halaman status tidak menampilkan nama, nomor HP, atau alamat.
+        </p>
     </form>
-</body>
-</html>
+@endsection
