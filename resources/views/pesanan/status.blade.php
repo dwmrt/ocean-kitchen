@@ -1,92 +1,120 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+@extends('layouts.app')
+@section('title', 'Status pesanan '.$pesanan->kode_pesanan.' - Ocean Kitchen')
+
+@push('head')
     <meta name="robots" content="noindex">
     <meta name="referrer" content="no-referrer">
-    <title>Status pesanan {{ $pesanan->kode_pesanan }} | {{ config('app.name') }}</title>
-    {{-- Tampilan sementara dari Backend. Frontend (Elda) boleh mengganti seluruhnya.
-         Data: $pesanan (+ detail.produk), $labelBayar, $labelPesanan, $bisaBayar, $alamatAmbil.
-         Halaman ini sengaja TIDAK menampilkan nama, nomor HP, dan alamat pelanggan. --}}
-    <style>
-        body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 720px; padding: 0 1rem; }
-        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-        th, td { text-align: left; padding: .4rem; border-bottom: 1px solid #ddd; }
-        td.angka, th.angka { text-align: right; }
-        .kode { font-size: 1.5rem; font-weight: 700; letter-spacing: .05em; }
-        .status { font-size: 1.25rem; font-weight: 700; }
-        .total { font-size: 1.25rem; font-weight: 700; }
-        .error { background: #fee2e2; color: #991b1b; padding: .6rem; border-radius: 8px; }
-        dt { font-weight: 600; margin-top: .75rem; }
-        dd { margin: 0; }
-    </style>
-</head>
-<body>
-    <p><a href="{{ route('pesanan.cek') }}">&larr; Cek kode lain</a></p>
+@endpush
 
-    <h1>Status pesanan</h1>
-    <p class="kode">{{ $pesanan->kode_pesanan }}</p>
-    <p>Dipesan: {{ $pesanan->created_at->translatedFormat('j F Y, H.i') }} WIB</p>
+@section('content')
+@php
+    $rp = fn ($n) => 'Rp '.number_format($n, 0, ',', '.');
+    $antar = $pesanan->metode_terima === 'antar';
+    $batal = $pesanan->status_pesanan === 'dibatalkan';
 
-    <dl>
-        <dt>Status pesanan</dt>
-        <dd class="status">{{ $labelPesanan }}</dd>
+    $langkah = [
+        'baru' => 'Pesanan diterima',
+        'diproses' => 'Diproses',
+        'siap' => $antar ? 'Siap diantar' : 'Siap diambil',
+        'selesai' => 'Selesai',
+    ];
+    $posisi = array_search($pesanan->status_pesanan, array_keys($langkah), true);
 
-        <dt>Status pembayaran</dt>
-        <dd>{{ $labelBayar }}</dd>
+    $warnaBayar = [
+        'lunas' => 'bg-[#dcfce7] text-[#166534]',
+        'menunggu_verifikasi' => 'bg-[#fef3c7] text-[#92400e]',
+        'ditolak' => 'bg-[#fbe3e3] text-[#c33]',
+        'belum_dibayar' => 'bg-sand text-ink',
+    ][$pesanan->status_bayar] ?? 'bg-sand text-ink';
+@endphp
 
-        <dt>Cara bayar</dt>
-        <dd>{{ $pesanan->metode_bayar === 'cod' ? 'Bayar di tempat (COD)' : 'QRIS / transfer bank' }}</dd>
+    <a href="{{ route('pesanan.cek') }}" class="text-brand font-semibold">&lt; Cek kode lain</a>
+    <h1 class="text-[30px] font-bold mt-3">Status Pesanan</h1>
+    <p class="text-[24px] font-bold tracking-wider text-brand mt-1">{{ $pesanan->kode_pesanan }}</p>
+    <p class="text-muted text-sm">Dipesan {{ $pesanan->created_at->translatedFormat('j F Y, H.i') }} WIB</p>
 
-        <dt>Jadwal terima</dt>
-        <dd>{{ $pesanan->jadwal_terima->translatedFormat('l, j F Y, H.i') }} WIB</dd>
-
-        <dt>Metode terima</dt>
-        <dd>
-            @if ($pesanan->metode_terima === 'antar')
-                Diantar ke alamat yang Anda isi saat memesan
-            @else
-                Ambil di rumah{{ $alamatAmbil ? ': ' . $alamatAmbil : '' }}
-            @endif
-        </dd>
-    </dl>
-
-    @if ($pesanan->status_pesanan === 'dibatalkan')
-        <p class="error">Pesanan dibatalkan: {{ $pesanan->alasan_batal ?: 'tanpa keterangan.' }}</p>
-    @endif
-
-    @if ($pesanan->status_bayar === 'ditolak')
-        <p class="error">Bukti pembayaran ditolak: {{ $pesanan->alasan_tolak }}</p>
-    @endif
-
-    @if ($bisaBayar)
-        @if ($pesanan->batas_bayar)
-            <p>Bayar sebelum {{ $pesanan->batas_bayar->translatedFormat('j F Y, H.i') }} WIB.</p>
-        @endif
-        <p><a href="{{ route('pesanan.bayar', $pesanan->kode_pesanan) }}">Bayar atau unggah bukti pembayaran</a></p>
-    @endif
-
-    <table>
-        <thead>
-            <tr><th>Produk</th><th class="angka">Jumlah</th><th class="angka">Harga</th><th class="angka">Subtotal</th></tr>
-        </thead>
-        <tbody>
-            @foreach ($pesanan->detail as $d)
-                <tr>
-                    <td>{{ $d->produk->nama_produk }}</td>
-                    <td class="angka">{{ $d->jumlah }}</td>
-                    <td class="angka">{{ number_format($d->harga_satuan, 0, ',', '.') }}</td>
-                    <td class="angka">{{ number_format($d->subtotal, 0, ',', '.') }}</td>
-                </tr>
+    @if ($batal)
+        <div class="bg-[#fbe3e3] border border-[#c33] text-[#c33] px-4 py-3 mt-4">
+            Pesanan dibatalkan: {{ $pesanan->alasan_batal ?: 'tanpa keterangan.' }}
+        </div>
+    @elseif ($posisi !== false)
+        <ol class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-5">
+            @foreach ($langkah as $kunci => $label)
+                @php $capai = array_search($kunci, array_keys($langkah), true) <= $posisi; @endphp
+                <li class="px-3 py-3 text-center text-sm font-semibold {{ $capai ? 'bg-brand text-white' : 'bg-sand text-muted' }}">
+                    {{ $label }}
+                </li>
             @endforeach
-            <tr>
-                <td colspan="3">Ongkir</td>
-                <td class="angka">{{ number_format($pesanan->ongkir, 0, ',', '.') }}</td>
-            </tr>
-        </tbody>
-    </table>
+        </ol>
+    @endif
 
-    <p>Total: <span class="total">Rp {{ number_format($pesanan->total_bayar, 0, ',', '.') }}</span></p>
-</body>
-</html>
+    <div class="grid gap-6 lg:grid-cols-2 items-start mt-6">
+        <div class="border border-brand bg-card p-6">
+            <h2 class="text-[22px] font-bold mb-3">Pembayaran</h2>
+            <p><span class="inline-block px-3 py-1 font-semibold {{ $warnaBayar }}">{{ $labelBayar }}</span></p>
+            <p class="mt-3 text-sm">Cara bayar:
+                <b>{{ $pesanan->metode_bayar === 'cod' ? 'Bayar di tempat (COD)' : 'QRIS / transfer bank' }}</b></p>
+
+            @if ($pesanan->status_bayar === 'ditolak')
+                <p class="bg-[#fbe3e3] border border-[#c33] text-[#c33] px-4 py-3 mt-3 text-sm">
+                    Bukti pembayaran ditolak: {{ $pesanan->alasan_tolak }}</p>
+            @endif
+
+            @if ($bisaBayar)
+                @if ($pesanan->batas_bayar)
+                    <p class="text-sm mt-3">Bayar sebelum <b>{{ $pesanan->batas_bayar->translatedFormat('j F Y, H.i') }} WIB</b>.</p>
+                @endif
+                <a href="{{ route('pesanan.bayar', $pesanan->kode_pesanan) }}" class="btn inline-block px-6 py-3 mt-4">Bayar / unggah bukti</a>
+            @endif
+
+            <h2 class="text-[22px] font-bold mt-6 mb-2">Penerimaan</h2>
+            <dl class="text-sm space-y-2">
+                <div>
+                    <dt class="font-semibold">Jadwal terima</dt>
+                    <dd>{{ $pesanan->jadwal_terima->translatedFormat('l, j F Y, H.i') }} WIB</dd>
+                </div>
+                <div>
+                    <dt class="font-semibold">Metode terima</dt>
+                    <dd>
+                        @if ($antar)
+                            Diantar ke alamat yang Anda isi saat memesan
+                        @else
+                            Ambil di rumah{{ $alamatAmbil ? ': '.$alamatAmbil : '' }}
+                        @endif
+                    </dd>
+                </div>
+            </dl>
+        </div>
+
+        <div class="border border-brand bg-card p-6">
+            <h2 class="text-[22px] font-bold mb-3">Rincian</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr>
+                            <th class="pb-3">Produk</th>
+                            <th class="pb-3 text-right">Jumlah</th>
+                            <th class="pb-3 text-right">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($pesanan->detail as $d)
+                            <tr class="border-t border-sand">
+                                <td class="py-2.5 pr-3">{{ $d->produk->nama_produk }}</td>
+                                <td class="py-2.5 text-right">{{ $d->jumlah }}</td>
+                                <td class="py-2.5 text-right">{{ $rp($d->subtotal) }}</td>
+                            </tr>
+                        @endforeach
+                        <tr class="border-t border-sand">
+                            <td class="py-2.5" colspan="2">Ongkos kirim</td>
+                            <td class="py-2.5 text-right">{{ $rp($pesanan->ongkir) }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="flex justify-between border-t border-brand pt-3.5 mt-2 text-[22px] font-bold">
+                Total <span class="text-brand">{{ $rp($pesanan->total_bayar) }}</span>
+            </h3>
+        </div>
+    </div>
+@endsection
