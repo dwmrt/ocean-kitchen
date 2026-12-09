@@ -79,6 +79,7 @@
         </tr>
     </table>
 
+    @include('admin.pesanan._verifikasi')
     <h2>Status pesanan</h2>
     <table>
         <tr><th>Status</th><td>{{ StatusPesanan::pesanan($pesanan) }}</td></tr>
