@@ -10,6 +10,7 @@ use Illuminate\View\View;
 use App\Services\UploadBuktiService;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use App\Services\PembatalanOtomatisService;
 
 class AdminOrderController extends Controller
 {
@@ -30,8 +31,10 @@ class AdminOrderController extends Controller
 
     private const PER_HALAMAN = 15;
 
-    public function getPesananMasuk(Request $request): View
+    public function getPesananMasuk(Request $request, PembatalanOtomatisService $pembatalan): View
     {
+        $pembatalan->batalkanKedaluwarsa();
+
         $filter = [
             'q' => $this->teks($request, 'q'),
             'po' => $this->teks($request, 'po'),
@@ -64,8 +67,12 @@ class AdminOrderController extends Controller
         ]);
     }
 
-    public function getDetailPesanan(Pesanan $pesanan): View
+    public function getDetailPesanan(Pesanan $pesanan, PembatalanOtomatisService $pembatalan): View
     {
+        if ($pembatalan->batalkanJikaKedaluwarsa($pesanan)) {
+            $pesanan->refresh();
+        }
+
         $pesanan->load(['periode', 'admin', 'detail.produk']);
 
         return view('admin.pesanan.show', ['pesanan' => $pesanan]);
