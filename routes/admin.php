@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\VerifikasiPembayaranController;
 use App\Http\Controllers\Admin\UbahStatusController;
 use App\Http\Controllers\Admin\AdminPeriodePoController;
 use App\Http\Controllers\Admin\AdminProdukController;
+use App\Http\Controllers\Admin\AdminBahanBakuController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -42,6 +43,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/', 'store')->name('store');
             Route::get('{produk}/ubah', 'edit')->name('edit');
             Route::put('{produk}', 'update')->name('update');
+        });
+        Route::controller(AdminBahanBakuController::class)->prefix('bahan-baku')->name('bahan.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('buat', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('{bahan:id_bahan}/ubah', 'edit')->name('edit');
+            Route::put('{bahan:id_bahan}', 'update')->name('update');
+            Route::delete('{bahan:id_bahan}', 'destroy')->name('destroy');
         });
     });
 });
