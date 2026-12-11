@@ -167,7 +167,7 @@ class PembatalanOtomatisTest extends TestCase
 
         $this->get('/pesanan/'.$p->kode_pesanan)
             ->assertOk()
-            ->assertSee('Dibatalkan')
+            ->assertSee('Pesanan dibatalkan')
             ->assertSee('Batas waktu pembayaran terlewati');
 
         $this->assertSame('dibatalkan', $p->fresh()->status_pesanan);

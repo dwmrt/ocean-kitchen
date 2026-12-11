@@ -142,7 +142,7 @@ class CekStatusTest extends TestCase
 
         $this->get('/pesanan/OK-TEST2345')
             ->assertSee('Lunas')
-            ->assertSee('Sedang diproses')
+            ->assertSee('Diproses')
             ->assertDontSee(route('pesanan.bayar', 'OK-TEST2345'));
     }
 
@@ -167,7 +167,7 @@ class CekStatusTest extends TestCase
         ]);
 
         $this->get('/pesanan/OK-TEST2345')
-            ->assertSee('Dibatalkan')
+            ->assertSee('Pesanan dibatalkan')
             ->assertSee('Batas waktu pembayaran terlewati')
             ->assertDontSee(route('pesanan.bayar', 'OK-TEST2345'));
     }
