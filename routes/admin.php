@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\UbahStatusController;
 use App\Http\Controllers\Admin\AdminPeriodePoController;
 use App\Http\Controllers\Admin\AdminProdukController;
 use App\Http\Controllers\Admin\AdminBahanBakuController;
+use App\Http\Controllers\Admin\AdminKomposisiController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -51,6 +52,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('{bahan:id_bahan}/ubah', 'edit')->name('edit');
             Route::put('{bahan:id_bahan}', 'update')->name('update');
             Route::delete('{bahan:id_bahan}', 'destroy')->name('destroy');
+        });
+        Route::controller(AdminKomposisiController::class)->prefix('produk/{produk}/komposisi')->name('komposisi.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'store')->name('store');
+            Route::put('{komposisi}', 'update')->whereNumber('komposisi')->name('update');
+            Route::delete('{komposisi}', 'destroy')->whereNumber('komposisi')->name('destroy');
         });
     });
 });
