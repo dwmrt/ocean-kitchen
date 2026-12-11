@@ -30,7 +30,10 @@
                         <td>Rp {{ number_format((float) $p->harga_jual, 0, ',', '.') }} / {{ $p->satuan }}</td>
                         <td>{{ $p->min_order }}</td>
                         <td>{{ $p->status === Produk::STATUS_AKTIF ? 'Aktif' : 'Nonaktif' }}</td>
-                        <td><a href="{{ route('admin.produk.edit', $p) }}">Ubah</a></td>
+                        <td>
+                            <a href="{{ route('admin.produk.edit', $p) }}">Ubah</a> |
+                            <a href="{{ route('admin.komposisi.index', $p->id_produk) }}">Komposisi</a>
+                        </td>
                     </tr>
                 @empty
                     <tr><td colspan="7">Belum ada produk.</td></tr>
