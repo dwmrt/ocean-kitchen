@@ -22,6 +22,7 @@
         <a href="{{ route('admin.periode.index') }}">Periode PO</a>
         <a href="{{ route('admin.produk.index') }}">Produk</a>
         <a href="{{ route('admin.bahan.index') }}">Bahan Baku</a>
+        <a href="{{ route('admin.laporan.index') }}">Laporan</a>
         <form method="POST" action="{{ route('admin.logout') }}">
             @csrf
             <button type="submit">Keluar</button>
