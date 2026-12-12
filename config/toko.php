@@ -14,7 +14,8 @@ $angka = function (string $kunci): ?float {
 
 return [
     'nama' => env('TOKO_NAMA', 'Ocean Kitchen'),
-
+    'whatsapp' => env('TOKO_WHATSAPP', ''),
+    
     'bank' => [
         'nama' => env('TOKO_BANK_NAMA'),
         'nomor' => env('TOKO_BANK_NOREK'),

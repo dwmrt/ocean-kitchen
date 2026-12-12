@@ -73,9 +73,9 @@
                 <p class="error">Bukti pembayaran ditolak: {{ $pesanan->alasan_tolak }}. Silakan unggah ulang.</p>
             @endif
 
-            <p>Bayar tepat <strong>Rp {{ number_format($pesanan->total_bayar, 0, ',', '.') }}</strong>
+            <p>Bayar tepat <strong>Rp {{ number_format($pesanan->total_bayar, 0, ',', '.') }}</strong>@if ($pesanan->batas_bayar)
                sebelum {{ $pesanan->batas_bayar->translatedFormat('j F Y, H.i') }} WIB.
-               Pesanan yang belum dibayar sampai batas itu dibatalkan otomatis.</p>
+               Pesanan yang belum dibayar sampai batas itu dibatalkan otomatis.@else.@endif</p>
 
             @if ($qrisUrl)
                 <p>Scan QRIS:</p>

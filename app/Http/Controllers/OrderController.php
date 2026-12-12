@@ -35,7 +35,7 @@ class OrderController extends Controller
             'tanggalTerima' => $periode?->tanggal_terima?->toDateString(),
             'tanggalTerimaLabel' => $periode?->tanggal_terima?->translatedFormat('l, j F Y'),
             'idTarifAntar' => $tarifAntar?->id_tarif,
-            'waPenjual' => 'https://wa.me/628585094077',
+            'waPenjual' => \App\Support\NomorWhatsapp::tautan((string) config('toko.whatsapp')),
         ]);
     }
 
