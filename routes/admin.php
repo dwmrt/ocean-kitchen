@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\AdminProdukController;
 use App\Http\Controllers\Admin\AdminBahanBakuController;
 use App\Http\Controllers\Admin\AdminKomposisiController;
 use App\Http\Controllers\Admin\AdminHppController;
+use App\Http\Controllers\Admin\AdminLaporanController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -60,6 +61,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::put('{komposisi}', 'update')->whereNumber('komposisi')->name('update');
             Route::delete('{komposisi}', 'destroy')->whereNumber('komposisi')->name('destroy');
         });
+        Route::get('laporan', [AdminLaporanController::class, 'index'])->name('laporan.index');
         Route::controller(AdminHppController::class)->prefix('hpp')->name('hpp.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::get('{produk}', 'show')->name('show');
