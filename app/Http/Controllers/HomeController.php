@@ -2,25 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\DataDummy;
+use App\Services\KatalogService;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index(Request $request)
+    /** Beranda: produk, kategori, dan banner PO dari database (sama dengan halaman Katalog). */
+    public function index(Request $request, KatalogService $katalog): View
     {
-        $kategori = $request->query('kategori', 'Semua');
-        $produk = DataDummy::produk();
-
-        if ($kategori !== 'Semua') {
-            $produk = $produk->where('kategori', $kategori);
-        }
-
-        return view('home', [
-            'kategoriList' => DataDummy::kategori(),
-            'kategori' => $kategori,
-            'produk' => $produk,
-            'po' => DataDummy::po(),
-        ]);
+        return view('home', $katalog->data($request->query('kategori', 'Semua')));
     }
 }
