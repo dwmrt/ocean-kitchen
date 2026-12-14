@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\AdminBahanBakuController;
 use App\Http\Controllers\Admin\AdminKomposisiController;
 use App\Http\Controllers\Admin\AdminHppController;
 use App\Http\Controllers\Admin\AdminLaporanController;
+use App\Http\Middleware\TanpaCache;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -22,7 +23,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             ->name('login.submit');
     });
 
-    Route::middleware('auth:admin')->group(function () {
+    Route::middleware([TanpaCache::class, 'auth:admin'])->group(function () {
         Route::get('/', fn () => view('admin.dashboard'))->name('dashboard');
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('pesanan', [AdminOrderController::class, 'getPesananMasuk'])->name('pesanan.index');
