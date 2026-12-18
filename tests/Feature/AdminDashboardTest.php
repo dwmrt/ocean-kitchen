@@ -31,6 +31,7 @@ class AdminDashboardTest extends TestCase
             ->assertSee(route('admin.periode.index'))
             ->assertSee(route('admin.produk.index'))
             ->assertSee(route('admin.bahan.index'))
-            ->assertSee(route('admin.hpp.index'));
+            ->assertSee(route('admin.hpp.index'))
+            ->assertSee(route('admin.laporan.index'));
     }
 }
