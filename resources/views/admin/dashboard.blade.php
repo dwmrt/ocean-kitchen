@@ -6,5 +6,5 @@
 @section('isi')
     <h1>Dashboard Admin</h1>
     <p>Halo, {{ auth('admin')->user()->nama }}.</p>
-    <p>Pilih menu di atas untuk mengelola pesanan, periode PO, produk, bahan baku, dan HPP.</p>
+    <p>Pilih menu di atas untuk mengelola pesanan, periode PO, produk, bahan baku, HPP, dan laporan.</p>
 @endsection

@@ -62,7 +62,7 @@ Buka `.env`, lalu periksa dan isi:
 | `DB_USERNAME`, `DB_PASSWORD` | Bawaan Laragon: `root` dan kosong |
 | `SESSION_DRIVER` | `database` |
 | `TOKO_BANK_NAMA`, `TOKO_BANK_NOREK`, `TOKO_BANK_ATAS_NAMA` | Data rekening toko (diminta dari tim, tidak ada di Git) |
-| `TOKO_QRIS_PATH` | `storage/app/public/qris/ocean-kitchen.jpg` |
+| `TOKO_QRIS_PATH` | `qris/ocean-kitchen.jpg` (relatif terhadap `storage/app/public`, bukan path lengkap). Nilai bawaan sudah benar, jadi boleh tidak diisi |
 | `TOKO_ALAMAT_AMBIL` | Alamat pengambilan pesanan (diminta dari tim) |
 | `TOKO_LAT`, `TOKO_LNG` | Koordinat dapur (diminta dari tim) |
 | `TOKO_JARAK_MAKS_KM` | `10` |
@@ -83,8 +83,9 @@ php artisan storage:link
 41 bahan baku, 140 baris komposisi, tarif ongkir antar, dan satu akun admin.
 
 Gambar QRIS tidak ada di Git. Letakkan file gambarnya di
-`storage/app/public/qris/ocean-kitchen.jpg` (sesuai `TOKO_QRIS_PATH`). Tanpa file ini, halaman
-bayar tidak menampilkan QRIS.
+`storage/app/public/qris/ocean-kitchen.jpg`. Nilai `TOKO_QRIS_PATH` di `.env` cukup
+`qris/ocean-kitchen.jpg` (relatif terhadap `storage/app/public`, bukan path lengkap). Tanpa file ini,
+halaman bayar tidak menampilkan QRIS.
 
 ## 7. Jalankan
 
@@ -149,7 +150,7 @@ Hasil yang benar: semua tes lulus. Tes memakai database sementara di memori, buk
 | Halaman error soal tabel tidak ditemukan | Jalankan `php artisan migrate` lalu `php artisan db:seed`. |
 | Semua tombol produk bertuliskan "PO ditutup" | Belum ada periode PO aktif yang mencakup hari ini (langkah 9). |
 | Foto produk tidak muncul | Jalankan `php artisan storage:link`. |
-| QRIS dan rekening tidak muncul di halaman bayar | Isi variabel `TOKO_*` di `.env` dan letakkan gambar QRIS (langkah 5 dan 6). Lalu `php artisan config:clear`. |
+| QRIS dan rekening tidak muncul di halaman bayar | Isi variabel `TOKO_*` di `.env` dan letakkan gambar QRIS di `storage/app/public/qris/ocean-kitchen.jpg` (langkah 5 dan 6). `TOKO_QRIS_PATH` harus `qris/ocean-kitchen.jpg`, bukan path lengkap. Lalu `php artisan config:clear`. |
 | Tombol "Hubungi penjual" menuju `wa.me/` kosong | `TOKO_WHATSAPP` belum diisi di `.env`. |
 | Login admin gagal berulang | Dibatasi 5 percobaan per menit. Tunggu semenit. |
 | Perubahan `.env` tidak berpengaruh | Jalankan `php artisan config:clear`. |
