@@ -5,14 +5,6 @@
 @section('isi')
     <h1>{{ $produk->exists ? 'Ubah produk' : 'Tambah produk' }}</h1>
 
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $galat)
-                <li>{{ $galat }}</li>
-            @endforeach
-        </ul>
-    @endif
-
     <form method="POST" enctype="multipart/form-data"
           action="{{ $produk->exists ? route('admin.produk.update', $produk) : route('admin.produk.store') }}">
         @csrf

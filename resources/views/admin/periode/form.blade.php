@@ -5,14 +5,6 @@
 @section('isi')
     <h1>{{ $periode->exists ? 'Ubah periode PO' : 'Tambah periode PO' }}</h1>
 
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $galat)
-                <li>{{ $galat }}</li>
-            @endforeach
-        </ul>
-    @endif
-
     <form method="POST" action="{{ $periode->exists ? route('admin.periode.update', $periode) : route('admin.periode.store') }}">
         @csrf
         @if ($periode->exists)

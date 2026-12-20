@@ -7,18 +7,6 @@
 @section('isi')
     <h1>Bahan Baku</h1>
 
-    @if (session('status'))
-        <p><strong>{{ session('status') }}</strong></p>
-    @endif
-
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $galat)
-                <li>{{ $galat }}</li>
-            @endforeach
-        </ul>
-    @endif
-
     <p>{{ $jumlahEstimasi }} dari {{ $daftar->count() }} bahan masih perkiraan.</p>
     <p><a href="{{ route('admin.bahan.create') }}">+ Tambah bahan</a></p>
 

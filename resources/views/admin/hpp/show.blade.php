@@ -11,18 +11,6 @@
         <a href="{{ route('admin.komposisi.index', $produk->id_produk) }}">Atur komposisi</a>
     </p>
 
-    @if (session('status'))
-        <p><strong>{{ session('status') }}</strong></p>
-    @endif
-
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $galat)
-                <li>{{ $galat }}</li>
-            @endforeach
-        </ul>
-    @endif
-
     <p>
         Harga jual: Rp {{ Angka::desimal($produk->harga_jual, 2) }} / {{ $produk->satuan }}.
         HPP dihitung per 1 {{ $produk->satuan }}.
