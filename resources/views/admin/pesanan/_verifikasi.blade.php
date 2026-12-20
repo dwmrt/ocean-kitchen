@@ -1,18 +1,5 @@
 @use('App\Services\VerifikasiPembayaranService')
 
-{{-- Bagian sementara dari Backend: pesan hasil aksi dan form verifikasi pembayaran. --}}
-@if (session('status'))
-    <p><strong>{{ session('status') }}</strong></p>
-@endif
-
-@if ($errors->any())
-    <ul>
-        @foreach ($errors->all() as $galat)
-            <li>{{ $galat }}</li>
-        @endforeach
-    </ul>
-@endif
-
 @if (VerifikasiPembayaranService::alasanTidakBisa($pesanan) === null)
     <h3>Verifikasi pembayaran</h3>
 

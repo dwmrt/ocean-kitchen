@@ -7,18 +7,6 @@
 @section('isi')
     <h1>Periode PO</h1>
 
-    @if (session('status'))
-        <p><strong>{{ session('status') }}</strong></p>
-    @endif
-
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $galat)
-                <li>{{ $galat }}</li>
-            @endforeach
-        </ul>
-    @endif
-
     <p><a href="{{ route('admin.periode.create') }}">+ Tambah periode</a></p>
 
     <div class="gulir">

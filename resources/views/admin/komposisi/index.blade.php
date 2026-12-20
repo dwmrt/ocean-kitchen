@@ -8,18 +8,6 @@
     <h1>Komposisi: {{ $produk->nama_produk }}</h1>
     <p><a href="{{ route('admin.produk.index') }}">&laquo; Kembali ke daftar produk</a></p>
 
-    @if (session('status'))
-        <p><strong>{{ session('status') }}</strong></p>
-    @endif
-
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $galat)
-                <li>{{ $galat }}</li>
-            @endforeach
-        </ul>
-    @endif
-
     <p>
         Isi takaran untuk <strong>1 {{ $produk->satuan }}</strong> produk ini.
         Kalau resepnya untuk 12, bagi dulu dengan 12. Satuan takaran mengikuti satuan bahan.

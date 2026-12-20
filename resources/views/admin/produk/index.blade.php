@@ -7,10 +7,6 @@
 @section('isi')
     <h1>Produk</h1>
 
-    @if (session('status'))
-        <p><strong>{{ session('status') }}</strong></p>
-    @endif
-
     <p><a href="{{ route('admin.produk.create') }}">+ Tambah produk</a></p>
 
     <div class="gulir">
