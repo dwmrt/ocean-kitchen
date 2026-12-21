@@ -36,7 +36,7 @@
 
             <div class="mt-4 space-y-2">
                 <p class="flex justify-between">Subtotal produk <span id="subtotal">...</span></p>
-                <p class="flex justify-between">Ongkos kirim <span id="ongkir">...</span></p>
+                <p class="flex justify-between">Ongkos kirim <span id="nilai-ongkir">...</span></p>
                 <h3 class="flex justify-between border-t border-brand pt-3.5 text-[22px] font-bold">
                     Total bayar <span id="total" class="text-brand">...</span>
                 </h3>
@@ -103,7 +103,7 @@
             <div class="space-y-2 mt-1">
                 <label class="border border-brand px-3 py-2.5 cursor-pointer flex items-start gap-2">
                     <input type="radio" name="metode_bayar" value="non_tunai" class="mt-1">
-                    <span>Non-tunai (QRIS atau transfer Mandiri)<br>
+                   <span>Non-tunai (QRIS atau transfer {{ config('toko.bank.nama') ?: 'bank' }})<br>
                         <span class="text-muted text-xs">Bayar sebelum batas waktu, lalu unggah bukti pembayaran.</span></span>
                 </label>
                 <label class="border border-brand px-3 py-2.5 cursor-pointer flex items-start gap-2">
@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }).join('');
 
     $('subtotal').textContent = hasil ? rp(hasil.subtotal) : '...';
-    $('ongkir').textContent = hasil
+    $('nilai-ongkir').textContent = hasil
       ? (hasil.metode_terima === 'antar' ? rp(hasil.ongkir) : 'Rp 0 (ambil di rumah)')
       : '...';
     $('total').textContent = hasil ? rp(hasil.total_bayar) : '...';
