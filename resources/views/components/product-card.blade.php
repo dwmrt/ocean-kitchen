@@ -6,6 +6,7 @@
     'gambar' => null,
     'kategori' => null,
     'satuan' => null,
+    'ukuran' => null,
     'url' => null,
     'minOrder' => null,
     'poDibuka' => true,
@@ -23,6 +24,9 @@
         <a href="{{ $url ?? '#' }}">{{ $nama }}</a>
     </h3>
     <p class="text-muted text-[13px] mx-4 flex-1">{{ $deskripsi }}</p>
+    @if ($ukuran)
+        <p class="text-muted text-xs mt-1.5">{{ $ukuran }}</p>
+    @endif
     <b class="text-brand text-lg my-3.5">
         Rp {{ number_format($harga, 0, ',', '.') }}
         @if ($satuan)

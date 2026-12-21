@@ -1,3 +1,4 @@
+
 import * as keranjang from './keranjang';
 window.keranjang = keranjang;
 
@@ -7,7 +8,12 @@ window.tambahKeKeranjang = (el) => {
     id: Number(d.id), nama: d.nama, harga: Number(d.harga),
     gambar: d.gambar, satuan: d.satuan, minOrder: Number(d.min) || 1,
   });
-  const teks = el.textContent;
+  if (!el.dataset.teksAsli) {
+    el.dataset.teksAsli = el.textContent;
+  }
+  clearTimeout(el._timerKeranjang);
   el.textContent = 'Ditambahkan ✓';
-  setTimeout(() => { el.textContent = teks; }, 900);
+  el._timerKeranjang = setTimeout(() => {
+    el.textContent = el.dataset.teksAsli;
+  }, 900);
 };

@@ -82,7 +82,7 @@
                         [&_table]:w-full [&_table]:text-left [&_table]:text-sm [&_table]:bg-[#fff8f3] [&_table]:border [&_table]:border-[#955d3c] [&_table]:mb-4
                         [&_th]:px-3 [&_th]:py-2.5 [&_th]:bg-[#efdbce] [&_th]:font-semibold
                         [&_td]:px-3 [&_td]:py-2.5 [&_td]:border-t [&_td]:border-[#decbbe]
-                        [&_input]:border [&_input]:border-[#decbbe] [&_input]:bg-white [&_input]:px-3 [&_input]:py-2
+                        [&_input:not([type=checkbox])]:border [&_input:not([type=checkbox])]:border-[#decbbe] [&_input:not([type=checkbox])]:bg-white [&_input:not([type=checkbox])]:px-3 [&_input:not([type=checkbox])]:py-2
                         [&_select]:border [&_select]:border-[#decbbe] [&_select]:bg-white [&_select]:px-3 [&_select]:py-2
                         [&_textarea]:border [&_textarea]:border-[#decbbe] [&_textarea]:bg-white [&_textarea]:px-3 [&_textarea]:py-2 [&_textarea]:w-full
                         [&_button]:bg-[#955d3c] [&_button]:text-white [&_button]:px-4 [&_button]:py-2 [&_button]:font-semibold [&_button]:cursor-pointer

@@ -1,14 +1,14 @@
 @props(['pesanan', 'jenis' => 'bayar'])
 
 @php
-    // Palet dari mockup: peach = proses/aman, kuning = belum dibayar, abu = selesai, merah muda = ditolak/batal
-    $peach = 'bg-[#ffd0a0]';
-    $kuning = 'bg-[#ffe9a0]';
-    $abu = 'bg-[#dddddd]';
-    $merah = 'bg-[#ffb5b5]';
+    $hijau  = 'bg-[#dcfce7] text-[#166534]';
+    $peach  = 'bg-[#ffd0a0] text-[#1a1a1a]';
+    $kuning = 'bg-[#ffe9a0] text-[#1a1a1a]';
+    $abu    = 'bg-[#dddddd] text-[#1a1a1a]';
+    $merah  = 'bg-[#ffb5b5] text-[#1a1a1a]';
 
     $warnaBayar = [
-        'lunas' => $peach,
+        'lunas' => $hijau,
         'menunggu_verifikasi' => $peach,
         'ditolak' => $merah,
         'belum_dibayar' => $kuning,
@@ -30,4 +30,4 @@
     }
 @endphp
 
-<span class="inline-block px-3 py-1 text-xs font-semibold whitespace-nowrap text-[#1a1a1a] {{ $kelas }}">{{ $label }}</span>
+<span class="inline-block px-3 py-1 text-xs font-semibold whitespace-nowrap {{ $kelas }}">{{ $label }}</span>
