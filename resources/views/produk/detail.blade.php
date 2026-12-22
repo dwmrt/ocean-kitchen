@@ -1,61 +1,98 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $produk['nama'] }} | {{ config('app.name') }}</title>
-    {{-- Tampilan sementara dari Backend. Frontend (Elda) boleh mengganti seluruhnya
-         dan memakai layout yang sama dengan halaman lain. Data yang tersedia ada di $produk dan $po. --}}
-    <style>
-        body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 720px; padding: 0 1rem; }
-        img { max-width: 100%; border-radius: 12px; }
-        dt { font-weight: 600; margin-top: .75rem; }
-        dd { margin: 0; }
-    </style>
-</head>
-<body>
-    <p><a href="{{ route('katalog') }}">&larr; Kembali ke katalog</a></p>
+@extends('layouts.app')
+@section('title', $produk['nama'].' - '.config('app.name'))
 
-    <h1>{{ $produk['nama'] }}</h1>
+@section('content')
+    <a href="{{ route('katalog') }}" class="inline-block text-brand font-semibold py-1 hover:underline">&lt; Kembali ke katalog</a>
 
-    @if ($produk['gambar'])
-        <img src="{{ asset($produk['gambar']) }}" alt="{{ $produk['nama'] }}">
-    @endif
+    <div class="grid gap-6 lg:grid-cols-2 items-start mt-4">
+        {{-- KIRI: foto produk --}}
+        <div class="border border-brand bg-card overflow-hidden">
+            @if ($produk['gambar'])
+                <img src="{{ asset($produk['gambar']) }}"
+                     alt="{{ $produk['nama'] }}"
+                     width="800"
+                     height="600"
+                     fetchpriority="high"
+                     class="w-full aspect-[4/3] object-cover block">
+            @else
+                <div class="w-full aspect-[4/3] bg-sand grid place-items-center text-muted text-sm">
+                    Foto belum tersedia
+                </div>
+            @endif
+        </div>
 
-    <p>{{ $produk['deskripsi'] }}</p>
+        {{-- KANAN: detail dan tombol pesan --}}
+        <div class="border border-brand bg-card p-6">
+            <p class="text-muted text-sm font-semibold">{{ $produk['kategori'] }}</p>
+            <h1 class="font-display text-[28px] sm:text-[32px] font-bold leading-tight mt-1">{{ $produk['nama'] }}</h1>
 
-    <dl>
-        <dt>Harga</dt>
-        <dd>Rp {{ number_format($produk['harga'], 0, ',', '.') }} / {{ $produk['satuan'] }}</dd>
+            <p class="text-brand text-[24px] font-bold mt-3">
+                Rp {{ number_format($produk['harga'], 0, ',', '.') }}
+                <span class="text-muted text-sm font-normal">/ {{ $produk['satuan'] }}</span>
+            </p>
 
-        <dt>Kategori</dt>
-        <dd>{{ $produk['kategori'] }}</dd>
+            @if ($produk['deskripsi'])
+                <p class="text-ink text-sm leading-relaxed mt-4">{{ $produk['deskripsi'] }}</p>
+            @endif
 
-        @if ($produk['ukuran'])
-            <dt>Ukuran / isi</dt>
-            <dd>{{ $produk['ukuran'] }}</dd>
-        @endif
+            <dl class="border-t border-sand mt-5 pt-4 text-sm space-y-2.5">
+                @if ($produk['ukuran'])
+                    <div class="flex justify-between gap-4">
+                        <dt class="text-muted">Ukuran / isi</dt>
+                        <dd class="font-semibold text-right">{{ $produk['ukuran'] }}</dd>
+                    </div>
+                @endif
 
-        <dt>Minimal order</dt>
-        <dd>{{ $produk['min_order'] }} {{ $produk['satuan'] }}</dd>
+                <div class="flex justify-between gap-4">
+                    <dt class="text-muted">Minimal order</dt>
+                    <dd class="font-semibold text-right">{{ $produk['min_order'] }} {{ $produk['satuan'] }}</dd>
+                </div>
 
-        @if ($produk['lama_pengerjaan'])
-            <dt>Lama pengerjaan</dt>
-            <dd>{{ $produk['lama_pengerjaan'] }}</dd>
-        @endif
+                @if ($produk['lama_pengerjaan'])
+                    <div class="flex justify-between gap-4">
+                        <dt class="text-muted">Lama pengerjaan</dt>
+                        <dd class="font-semibold text-right">{{ $produk['lama_pengerjaan'] }}</dd>
+                    </div>
+                @endif
 
-        @if ($produk['daya_tahan'])
-            <dt>Daya tahan</dt>
-            <dd>{{ $produk['daya_tahan'] }}</dd>
-        @endif
-    </dl>
+                @if ($produk['daya_tahan'])
+                    <div class="flex justify-between gap-4">
+                        <dt class="text-muted">Daya tahan</dt>
+                        <dd class="font-semibold text-right">{{ $produk['daya_tahan'] }}</dd>
+                    </div>
+                @endif
+            </dl>
 
-    <p>
-        @if ($po['dibuka'])
-            {{ $po['nama'] }} sedang dibuka sampai {{ $po['tutup'] }}.
-        @else
-            PO belum dibuka.
-        @endif
-    </p>
-</body>
-</html>
+            <div class="mt-5 px-4 py-3 text-sm {{ $po['dibuka'] ? 'bg-[#efdbce] border border-brand' : 'bg-cream border border-sand text-muted' }}">
+                @if ($po['dibuka'])
+                    <b class="text-brand">{{ $po['nama'] }}</b> sedang dibuka sampai <b>{{ $po['tutup'] }}</b>
+                    (pesanan diterima {{ $po['diterima'] }}).
+                @elseif (($po['buka'] ?? '-') !== '-')
+                    PO belum dibuka. Periode berikutnya dibuka <b>{{ $po['buka'] }}</b> sampai <b>{{ $po['tutup'] }}</b>.
+                @else
+                    PO belum dibuka. Jadwal pre-order berikutnya akan diumumkan di beranda.
+                @endif
+            </div>
+
+            <div class="mt-5 flex flex-col gap-2.5">
+                @if ($po['dibuka'] && ! empty($produk['id']))
+                    <button type="button"
+                        class="btn w-full py-3.5"
+                        data-id="{{ $produk['id'] }}"
+                        data-nama="{{ $produk['nama'] }}"
+                        data-harga="{{ $produk['harga'] }}"
+                        data-gambar="{{ $produk['gambar'] ? asset($produk['gambar']) : '' }}"
+                        data-satuan="{{ $produk['satuan'] }}"
+                        data-min="{{ $produk['min_order'] ?? 1 }}"
+                        onclick="tambahKeKeranjang(this)">Pesan</button>
+                    <a href="{{ route('pesan') }}" class="btn btn-outline w-full py-3 text-center block">
+                        Buka keranjang &amp; lanjut pesan
+                    </a>
+                @else
+                    <button type="button" disabled title="PO sedang ditutup"
+                        class="btn w-full py-3.5 opacity-50 cursor-not-allowed">PO ditutup</button>
+                @endif
+            </div>
+        </div>
+    </div>
+@endsection
